@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with: { filter: blob:none, fetch-depth: 0 }
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.0
       - id: get-envs
         run: |
           ENVS_JSON=$(NO_COLOR=1 uvx hatch env show --json | jq -c 'to_entries
@@ -38,7 +38,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.env.python }}
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.0
       - run: uv pip install --system -e .[test]
       - run: |
           coverage run -m pytest
